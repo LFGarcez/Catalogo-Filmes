@@ -1,6 +1,6 @@
-import { Link } from '@tanstack/react-router'
 import { useQuery } from '@tanstack/react-query'
 import { getPopularMovies } from '../services/movieService'
+import MovieCard from '../components/MovieCard'
 
 function HomePage() {
 
@@ -24,15 +24,7 @@ function HomePage() {
             </h1>
 
             {data.results.map((movie) => (
-                <div key={movie.id}>
-
-                    <Link 
-                        to = "/movie/$id" 
-                        params = {{id: String(movie.id)}}>
-                        {movie.title}
-                    </Link>
-
-                </div>
+               <MovieCard key={movie.id} movie={movie} />
             ))}
         
         </div>      
