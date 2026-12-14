@@ -7,9 +7,24 @@ export async function getPopularMovies() {
     const response = await fetch(
         `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=pt-BR&page=1`
     )
-    
+
     if (!response.ok) {
         throw new Error('Erro ao buscar filmes populares')
+    }
+
+    const data = await response.json()
+
+    return data
+}
+
+export async function getMovieDetails(id) {
+
+    const response = await fetch(
+        `${BASE_URL}/movie/${id}?api_key=${API_KEY}&language=pt-BR`
+    )
+
+    if (!response.ok) {
+        throw new Error('Erro ao buscar detalhes do filme')
     }
 
     const data = await response.json()
