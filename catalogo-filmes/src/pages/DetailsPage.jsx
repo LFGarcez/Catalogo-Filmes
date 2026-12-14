@@ -39,7 +39,14 @@ function DetailsPage() {
                         className="w-full max-w-sm rounded-lg"
                     />
                 ) : (
-                    <div className="w-full max-w-sm aspect-2/3 bg-gray-200 flex items-center justify-center rounded-lg">
+                    <div className="w-full 
+                    max-w-sm 
+                    aspect-2/3 
+                    bg-gray-200 flex 
+                    items-center 
+                    justify-center 
+                    rounded-lg"
+                    >
                         Sem pôster
                     </div>
                 )}

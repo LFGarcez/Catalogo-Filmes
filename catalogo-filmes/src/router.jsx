@@ -1,10 +1,11 @@
-import { createRootRoute, createRoute, createRouter, Outlet } from "@tanstack/react-router";
+import { createRootRoute, createRoute, createRouter } from "@tanstack/react-router";
 import HomePage from "./pages/HomePage";
 import DetailsPage from "./pages/DetailsPage";
+import RootLayout from "./layouts/RootLayout";
 
 //rota principal
 const rootRoute = createRootRoute({
-    component: Outlet
+    component: RootLayout
 })
 
 //rota da pagina inicail 
