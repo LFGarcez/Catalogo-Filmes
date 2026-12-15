@@ -2,10 +2,10 @@ const API_KEY = import.meta.env.VITE_TMDB_API_KEY
 
 const BASE_URL = 'https://api.themoviedb.org/3'
 
-export async function getPopularMovies() {
+export async function getPopularMovies(pagina = 1) {
 
     const response = await fetch(
-        `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=pt-BR&page=1`
+        `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=pt-BR&page=${pagina}`
     )
 
     if (!response.ok) {

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { getPopularMovies } from "../services/movieService";
 import MovieCard from "../components/MovieCard";
 import SearchBar from "../components/SearchBar";
@@ -7,9 +7,30 @@ import SearchBar from "../components/SearchBar";
 function HomePage() {
   const [search, setSearch] = useState("");
 
-  const { data, isPending, isError, error } = useQuery({
-    queryKey: ["popularMovies"],
-    queryFn: getPopularMovies,
+  const { data, 
+    isPending, 
+    isError, 
+    error, 
+    fetchNextPage, 
+    hasNextPage, 
+    isFetchingNextPage, 
+    isFetching, 
+    isFetchNextPageError } = useInfiniteQuery({
+    
+    queryKey: ['popularMoviesInfinite'],
+    
+    queryFn: ({pageParam}) => getPopularMovies(pageParam),
+    
+    initialPageParam: 1,
+    
+    getNextPageParam: (ultimaPagina) => {
+
+      if (ultimaPagina.page < Math.min(ultimaPagina.total_pages, 500)) {
+        return ultimaPagina.page + 1
+      }
+
+      return undefined
+    }
   });
 
   if (isPending) {
@@ -20,7 +41,11 @@ function HomePage() {
     return <p>Erro: {error.message}</p>;
   }
 
-  const filteredMovies = data.results.filter((movie) =>
+  const todosFilmes = data.pages.flatMap(
+    (pagina) => pagina.results
+  )
+
+  const filteredMovies = todosFilmes.filter((movie) =>
     movie.title.toLowerCase().includes(search.toLowerCase().trim()),
   );
 
@@ -51,6 +76,35 @@ function HomePage() {
             ))}
           </div>
         )}
+
+        {isFetchNextPageError && (
+          <p classNaame= "text-center text-red-600 mt-6">
+            Não foi possível carregar mais filmes.
+          </p>
+        )}
+
+        {hasNextPage && (
+          <div className= "felx justify-ceeenter mt-8">
+
+            <button type= "button"
+              onClick={() => fetchNextPage()}
+              disabled={isFetching}
+              className="bg-blue-950 
+              text-white 
+                px-6 py-3 
+                rounded-lg 
+              hover:bg-blue-800 
+                cursor-pointer 
+                disabled:opacity-50"
+            >
+              {isFetchingNextPage
+                ? 'Carregando filmes...'
+                : 'Carregar mais filmes'
+              }
+            </button>            
+          </div>
+        )}
+
       </section>
     </main>
   );
