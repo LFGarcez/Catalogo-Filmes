@@ -46,7 +46,14 @@ function HomePage() {
     (pagina) => pagina.results
   )
 
-  const filteredMovies = todosFilmes.filter((movie) =>
+  const filmesUnicos = todosFilmes.filter(
+    (filme, index, lista) =>
+      index === lista.findIndex(
+        (item) => item.id === filme.id
+      )
+  )
+
+  const filteredMovies = filmesUnicos.filter((movie) =>
     movie.title.toLowerCase().includes(search.toLowerCase().trim()),
   );
 
