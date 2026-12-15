@@ -8,7 +8,7 @@ function MovieCard({ movie }) {
     <Link
       to="/movie/$id"
       params={{ id: String(movie.id) }}
-      className="block 
+      className="group block 
       bg-white 
       overflow-hidden
       rounded-xl
@@ -30,7 +30,7 @@ function MovieCard({ movie }) {
             className="w-full 
             aspect-2/3 
             object-cover 
-            group-hovr:scal-105
+            group-hovr:scale-105
             transition-transform
             duration-300"
           />

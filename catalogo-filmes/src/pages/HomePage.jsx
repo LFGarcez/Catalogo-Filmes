@@ -38,7 +38,7 @@ function HomePage() {
     return <LoadingSpinner mensagem="Carregando filmes..." />
   }
 
-  if (isError) {
+  if (isError && !data) {
     return <p>Erro: {error.message}</p>;
   }
 
@@ -85,7 +85,7 @@ function HomePage() {
         )}
 
         {hasNextPage && (
-          <div className= "felx justify-ceeenter mt-8">
+          <div className= "felx justify-center mt-8">
 
             <button type= "button"
               onClick={() => fetchNextPage()}

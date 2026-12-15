@@ -19,7 +19,7 @@ function SearchBar({ search, setSearch }) {
       py-3 pl-12 pr-4 
       outline-none 
       focus:border-blue-500 
-      focus:ring-2 f
+      focus:ring-2 
       ocus:ring-blue-200 
       transition"
     />
