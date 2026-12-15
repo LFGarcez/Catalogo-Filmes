@@ -3,6 +3,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getPopularMovies } from "../services/movieService";
 import MovieCard from "../components/MovieCard";
 import SearchBar from "../components/SearchBar";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 function HomePage() {
   const [search, setSearch] = useState("");
@@ -34,7 +35,7 @@ function HomePage() {
   });
 
   if (isPending) {
-    return <p>Carregando Filmes...</p>;
+    return <LoadingSpinner mensagem="Carregando filmes..." />
   }
 
   if (isError) {
@@ -78,7 +79,7 @@ function HomePage() {
         )}
 
         {isFetchNextPageError && (
-          <p classNaame= "text-center text-red-600 mt-6">
+          <p className= "text-center text-red-600 mt-6">
             Não foi possível carregar mais filmes.
           </p>
         )}

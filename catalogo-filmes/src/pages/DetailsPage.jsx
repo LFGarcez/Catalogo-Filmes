@@ -2,6 +2,7 @@ import { Link, useParams } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { getMovieDetails } from "../services/movieService";
 import { ArrowLeft, CalendarDays, Film } from "lucide-react";
+import LoadingSpinner from "../components/LoadingSpinner";
 
 const IMAGE_URL = "https://image.tmdb.org/t/p/w500";
 
@@ -14,7 +15,7 @@ function DetailsPage() {
   });
 
   if (isPending) {
-    return <p>Carregando detalhes do filme...</p>;
+    return <LoadingSpinner mensagem = "Carregando detalhes do filme..."/>
   }
 
   if (isError) {
